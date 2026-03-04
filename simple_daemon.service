@@ -1,0 +1,16 @@
+[Unit]
+Description=Simple Python Daemon (hands-on)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/simple-daemon/simple_daemon.py
+Restart=on-failure
+RestartSec=2
+WorkingDirectory=/opt/simple-daemon
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
